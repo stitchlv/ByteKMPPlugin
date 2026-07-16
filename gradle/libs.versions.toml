@@ -14,7 +14,7 @@ kotlinx-serialization = "1.6.3"
 kotlinx-serialization-runtime = "1.7.1-bytekmp.4"
 kotlinx-datetime = "0.6.1-bytekmp-opensource.6"
 
-jetbrains-compose = "1.6.10-bytekmp.10"
+jetbrains-compose = "1.6.10-local.1"
 jetbrains-lifecycle = "2.8.0-bytekmp.10"
 jetbrains-navigation = "2.7.7-bytekmp.10"
 jetbrains-savedstate = "1.2.1-bytekmp.10"

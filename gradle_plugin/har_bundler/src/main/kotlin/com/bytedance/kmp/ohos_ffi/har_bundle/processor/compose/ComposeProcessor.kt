@@ -257,6 +257,8 @@ class ComposeProcessor : ISoHarGeneratorProcessor {
                   onAppear(): void
                   
                   updateTextToolbar(textToolbar: ESObject): void
+
+                  updateRootFrameNode(rootFrameNode: FrameNode | undefined, frameNodeId: number | undefined, uiContext: UIContext | undefined): void
                 }
                 
                 /*
@@ -265,8 +267,8 @@ class ComposeProcessor : ISoHarGeneratorProcessor {
                 export class HarkoRenderNodeV2 implements AbsHarkoRenderNode {
                   private nativeView: ShellRenderView | null
 
-                  constructor(type: string, rootContent: NodeContent, frameCaller: ShellFrameCaller, constraint: HarkoSizeConstraint | undefined, param: ESObject, interopBottomNodeContent: NodeContent, interopTopNodeContent: NodeContent, textToolbar: ESObject, hitTestMode: HitTestMode, nodeController: HarkoNodeController, isPreCompose: boolean${if (extension.enablePerformanceProbe) ", preloadProbe: PreloadProbe | undefined" else ""}, frameNodeId: number | undefined) {
-                    this.nativeView = ${if (extension.enablePerformanceProbe) "initRenderNodeWithPreloadProbe" else "initRenderNode"}(type, frameCaller, constraint, rootContent, param, interopBottomNodeContent, interopTopNodeContent, textToolbar, nodeController, hitTestMode, isPreCompose${if (extension.enablePerformanceProbe) ", preloadProbe" else ""}, frameNodeId)
+                  constructor(type: string, rootContent: NodeContent, frameCaller: ShellFrameCaller, constraint: HarkoSizeConstraint | undefined, param: ESObject, interopBottomNodeContent: NodeContent, interopTopNodeContent: NodeContent, textToolbar: ESObject, hitTestMode: HitTestMode, nodeController: HarkoNodeController, isPreCompose: boolean${if (extension.enablePerformanceProbe) ", preloadProbe: PreloadProbe | undefined" else ""}, frameNodeId: number | undefined, rootFrameNode: FrameNode | undefined, uiContext: UIContext | undefined) {
+                    this.nativeView = ${if (extension.enablePerformanceProbe) "initRenderNodeWithPreloadProbe" else "initRenderNode"}(type, frameCaller, constraint, rootContent, param, interopBottomNodeContent, interopTopNodeContent, textToolbar, nodeController, hitTestMode, isPreCompose${if (extension.enablePerformanceProbe) ", preloadProbe" else ""}, frameNodeId, rootFrameNode, uiContext)
                   }
 
                   dispose(): void {
@@ -320,6 +322,10 @@ class ComposeProcessor : ISoHarGeneratorProcessor {
                   updateTextToolbar(textToolbar: ESObject) {
                     this.nativeView?.updateTextToolbar(textToolbar)
                   }
+
+                  updateRootFrameNode(rootFrameNode: FrameNode | undefined, frameNodeId: number | undefined, uiContext: UIContext | undefined): void {
+                    this.nativeView?.updateRootFrameNode(rootFrameNode, frameNodeId, uiContext)
+                  }
                 }
                 
                 /*
@@ -329,9 +335,9 @@ class ComposeProcessor : ISoHarGeneratorProcessor {
                   private nativeView: ShellRenderView | null
                   private child: HarkoChildRenderNode
                 
-                  constructor(type: string, frameCaller: ShellFrameCaller, constraint: HarkoSizeConstraint | undefined, param: ESObject, interopBottomNodeContent: NodeContent, interopTopNodeContent: NodeContent, textToolbar: ESObject, hitTestMode: HitTestMode, nodeController: HarkoNodeController, isPreCompose: boolean${if (extension.enablePerformanceProbe) ", preloadProbe: PreloadProbe | undefined" else ""}, frameNodeId: number | undefined) {
+                  constructor(type: string, frameCaller: ShellFrameCaller, constraint: HarkoSizeConstraint | undefined, param: ESObject, interopBottomNodeContent: NodeContent, interopTopNodeContent: NodeContent, textToolbar: ESObject, hitTestMode: HitTestMode, nodeController: HarkoNodeController, isPreCompose: boolean${if (extension.enablePerformanceProbe) ", preloadProbe: PreloadProbe | undefined" else ""}, frameNodeId: number | undefined, rootFrameNode: FrameNode | undefined, uiContext: UIContext | undefined) {
                     super();
-                    this.nativeView = ${if (extension.enablePerformanceProbe) "initRenderNodeWithPreloadProbe" else "initRenderNode"}(type, frameCaller, constraint, undefined, param, interopBottomNodeContent, interopTopNodeContent, textToolbar, nodeController, hitTestMode, isPreCompose${if (extension.enablePerformanceProbe) ", preloadProbe" else ""}, frameNodeId)
+                    this.nativeView = ${if (extension.enablePerformanceProbe) "initRenderNodeWithPreloadProbe" else "initRenderNode"}(type, frameCaller, constraint, undefined, param, interopBottomNodeContent, interopTopNodeContent, textToolbar, nodeController, hitTestMode, isPreCompose${if (extension.enablePerformanceProbe) ", preloadProbe" else ""}, frameNodeId, rootFrameNode, uiContext)
                     this.child = this.nativeView.getJsNode() as HarkoChildRenderNode
                     this.child.nativeView = this.nativeView
                     this.appendChild(this.child)
@@ -399,6 +405,10 @@ class ComposeProcessor : ISoHarGeneratorProcessor {
                   
                   updateTextToolbar(textToolbar: ESObject) {
                     this.nativeView?.updateTextToolbar(textToolbar)
+                  }
+
+                  updateRootFrameNode(rootFrameNode: FrameNode | undefined, frameNodeId: number | undefined, uiContext: UIContext | undefined): void {
+                    this.nativeView?.updateRootFrameNode(rootFrameNode, frameNodeId, uiContext)
                   }
                 }
                 
@@ -794,9 +804,9 @@ class ComposeProcessor : ISoHarGeneratorProcessor {
                        if (this.useCApi) {
                          let content = new NodeContent()
                          this.rootContent = content
-                         this.harkoNode = new HarkoRenderNodeV2(this.nodeType, this.rootContent!!, this.frameCaller, this.nodeConstraint, this.nodeParam, this.interopBottomNodeContent, this.interopTopNodeContent, this.textToolbar?.deref(), this.hitTestMode, this, this.isPreCompose${if (extension.enablePerformanceProbe) ", this.preloadProbe" else ""}, undefined)
+                         this.harkoNode = new HarkoRenderNodeV2(this.nodeType, this.rootContent!!, this.frameCaller, this.nodeConstraint, this.nodeParam, this.interopBottomNodeContent, this.interopTopNodeContent, this.textToolbar?.deref(), this.hitTestMode, this, this.isPreCompose${if (extension.enablePerformanceProbe) ", this.preloadProbe" else ""}, undefined, undefined, undefined)
                        } else {
-                         this.harkoNode = new HarkoRenderNode(this.nodeType, this.frameCaller, this.nodeConstraint, this.nodeParam, this.interopBottomNodeContent, this.interopTopNodeContent, this.textToolbar?.deref(), this.hitTestMode, this, this.isPreCompose${if (extension.enablePerformanceProbe) ", this.preloadProbe" else ""}, undefined)
+                         this.harkoNode = new HarkoRenderNode(this.nodeType, this.frameCaller, this.nodeConstraint, this.nodeParam, this.interopBottomNodeContent, this.interopTopNodeContent, this.textToolbar?.deref(), this.hitTestMode, this, this.isPreCompose${if (extension.enablePerformanceProbe) ", this.preloadProbe" else ""}, undefined, undefined, undefined)
                        }
                        this.frameCaller.setNodeController(this)
                        if (size.width == 0 || size.height == 0) {
@@ -821,15 +831,20 @@ class ComposeProcessor : ISoHarGeneratorProcessor {
                          
                          this.nodeBuilder = new BuilderNode(uiContext)
                          this.nodeBuilder.build(this.wrapBuilder, content)
-                         const frameNodeId = this.nodeBuilder.getFrameNode()?.getUniqueId()
+                         const rootFrameNode = this.nodeBuilder.getFrameNode()
+                         const frameNodeId = rootFrameNode?.getUniqueId()
                          if (!this.harkoNode && this.frameCaller) {
-                           this.harkoNode = new HarkoRenderNodeV2(this.nodeType, content, this.frameCaller, this.nodeConstraint, this.nodeParam, this.interopBottomNodeContent, this.interopTopNodeContent, this.textToolbar?.deref(), this.hitTestMode, this, this.isPreCompose${if (extension.enablePerformanceProbe) ", this.preloadProbe" else ""}, frameNodeId)
+                           this.harkoNode = new HarkoRenderNodeV2(this.nodeType, content, this.frameCaller, this.nodeConstraint, this.nodeParam, this.interopBottomNodeContent, this.interopTopNodeContent, this.textToolbar?.deref(), this.hitTestMode, this, this.isPreCompose${if (extension.enablePerformanceProbe) ", this.preloadProbe" else ""}, frameNodeId, rootFrameNode ?? undefined, uiContext)
                            if (this.backEventBus) {
                              this.backEventBus.addCallback(this.harkoNode)
                            }
+                         } else {
+                           this.harkoNode?.updateRootFrameNode(rootFrameNode ?? undefined, frameNodeId, uiContext)
                          }
                        }
-                       return this.nodeBuilder.getFrameNode()
+                       const currentRootFrameNode = this.nodeBuilder.getFrameNode()
+                       this.harkoNode?.updateRootFrameNode(currentRootFrameNode ?? undefined, currentRootFrameNode?.getUniqueId(), uiContext)
+                       return currentRootFrameNode
                      }
                      this.rootNode = new FrameNode(uiContext)
                      const rootRenderNode = this.rootNode.getRenderNode()
@@ -843,14 +858,17 @@ class ComposeProcessor : ISoHarGeneratorProcessor {
                             }
                          }
                        } else if (this.frameCaller) {
-                         const harkoNode = new HarkoRenderNode(this.nodeType, this.frameCaller, this.nodeConstraint, this.nodeParam, this.interopBottomNodeContent, this.interopTopNodeContent, this.textToolbar?.deref(), this.hitTestMode, this, this.isPreCompose${if (extension.enablePerformanceProbe) ", this.preloadProbe" else ""}, frameNodeId)
+                         const harkoNode = new HarkoRenderNode(this.nodeType, this.frameCaller, this.nodeConstraint, this.nodeParam, this.interopBottomNodeContent, this.interopTopNodeContent, this.textToolbar?.deref(), this.hitTestMode, this, this.isPreCompose${if (extension.enablePerformanceProbe) ", this.preloadProbe" else ""}, frameNodeId, this.rootNode, uiContext)
                          this.harkoNode = harkoNode
                          if (this.backEventBus) {
                            this.backEventBus.addCallback(this.harkoNode)
                          }
                          rootRenderNode.appendChild(harkoNode)
+                       } else {
+                         this.harkoNode?.updateRootFrameNode(this.rootNode, frameNodeId, uiContext)
                        }
                      }
+                     this.harkoNode?.updateRootFrameNode(this.rootNode, frameNodeId, uiContext)
                      this.rootNode.commonAttribute.hitTestBehavior(HitTestMode.Transparent)
                      return this.rootNode
                    }

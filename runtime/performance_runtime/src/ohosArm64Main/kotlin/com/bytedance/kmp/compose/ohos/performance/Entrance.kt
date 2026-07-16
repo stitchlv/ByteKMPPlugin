@@ -34,14 +34,14 @@ import platform.ohos.napi.napi_value
 fun initRenderNodeWithPreloadProbe(
     type: String, importApi: ShellFrameImportApi, constraint: ShellSizeConstraint?, rootContent: napi_value?,
     param: napi_value, interopBottomNodeContent: napi_value, interopTopNodeContent: napi_value, textToolbar: napi_value?, nodeController: napi_value, hitTestMode: Int,
-    isPreCompose: Boolean, preloadProbe: PreloadProbe?, frameNodeId: Int?
+    isPreCompose: Boolean, preloadProbe: PreloadProbe?, frameNodeId: Int?, rootFrameNode: napi_value?, uiContext: napi_value?
 ): ShellRenderView {
     val getter = ProxyFrameHolderGetter()
     return setupRenderView(
         getter, ComposeController.initRenderNode(
             type, rootContent, importApi.proxy, param, interopBottomNodeContent, interopTopNodeContent, textToolbar, nodeController, getter,
             constraint, hitTestMode, isPreCompose, preloadProbe?.let { PreComposeProbeImpl(it) },
-            PreloadProbeComposeValueProvider(preloadProbe), frameNodeId = frameNodeId
+            PreloadProbeComposeValueProvider(preloadProbe), frameNodeId = frameNodeId, rootFrameNode = rootFrameNode, uiContext = uiContext
         )
     )
 }

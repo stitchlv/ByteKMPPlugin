@@ -17,6 +17,7 @@
 package com.bytedance.kmp.compose.ohos.library
 
 import androidx.compose.ui.window.FrameHolderGetter
+import androidx.compose.ui.window.RenderingUIView
 import com.bytedance.kmp.harko.OHLogger
 import com.bytedance.kmp.harko.render.FrameExportApi
 import com.bytedance.kmp.harko.render.FrameImportApi
@@ -96,6 +97,12 @@ class ShellRenderView(private val delegate: FrameRenderView) : RenderViewExportA
 
     @KotlinExport
     override fun updateFrameNodeId(frameNodeId: Int) = delegate.updateFrameNodeId(frameNodeId)
+
+    @KotlinExport
+    fun updateRootFrameNode(rootFrameNode: napi_value?, frameNodeId: Int?, uiContext: napi_value?) {
+        (delegate as? RenderingUIView)?.updateRootFrameNode(rootFrameNode, frameNodeId, uiContext)
+            ?: frameNodeId?.let { delegate.updateFrameNodeId(it) }
+    }
 }
 
 @KotlinExportClass(noConstructor = true)

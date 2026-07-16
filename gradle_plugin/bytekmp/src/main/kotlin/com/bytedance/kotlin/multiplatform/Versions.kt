@@ -24,8 +24,8 @@ import org.jetbrains.kotlin.tooling.core.KotlinToolingVersion
 
 class Versions {
     companion object {
-        const val CURRENT_VERSION = "1.0.0-bytekmp.3"
-        const val COMPOSE_VERSION = "1.6.10-bytekmp.10"
+        const val CURRENT_VERSION = "1.0.0-local.1"
+        const val COMPOSE_VERSION = "1.6.10-local.1"
         const val COMPOSE_RESOURCES_VERSION = "1.6.10-bytekmp.10"
         const val LIFECYCLE_VERSION = "2.8.0-bytekmp.10"
         const val NAVIGATION_VERSION = "2.7.7-bytekmp.10"

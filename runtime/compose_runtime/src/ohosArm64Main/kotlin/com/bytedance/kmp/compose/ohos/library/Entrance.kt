@@ -139,14 +139,15 @@ fun setUrlHandler(handler: ShellUrlHandler) {
 @KotlinExportFunction
 fun initRenderNode(
     type: String, importApi: ShellFrameImportApi, constraint: ShellSizeConstraint?, rootContent: napi_value?,
-    param: napi_value, interopBottomNodeContent: napi_value, interopTopNodeContent: napi_value, textToolbar: napi_value?, nodeController: napi_value, hitTestMode: Int, isPreCompose: Boolean, frameNodeId: Int?
+    param: napi_value, interopBottomNodeContent: napi_value, interopTopNodeContent: napi_value, textToolbar: napi_value?, nodeController: napi_value, hitTestMode: Int, isPreCompose: Boolean,
+    frameNodeId: Int?, rootFrameNode: napi_value?, uiContext: napi_value?
 ): ShellRenderView {
     OHLogger.i(TAG, "initRenderNode: $type")
     val getter = ProxyFrameHolderGetter()
     return setupRenderView(
         getter, ComposeController.initRenderNode(
             type, rootContent, importApi.proxy, param, interopBottomNodeContent, interopTopNodeContent, textToolbar, nodeController, getter, constraint,
-            hitTestMode, isPreCompose, frameNodeId = frameNodeId
+            hitTestMode, isPreCompose, frameNodeId = frameNodeId, rootFrameNode = rootFrameNode, uiContext = uiContext
         )
     )
 }
